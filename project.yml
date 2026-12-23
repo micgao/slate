@@ -1,0 +1,50 @@
+name: Slate
+options:
+  bundleIdPrefix: com.micgao
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+targets:
+  Slate:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+      - Links
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Slate
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.micgao.slate
+        GENERATE_INFOPLIST_FILE: "NO"
+    dependencies:
+      - target: SlateWidget
+        embed: true
+  SlateWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Shared
+      - Links
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Slate
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.micgao.slate.widget
+        GENERATE_INFOPLIST_FILE: "NO"
